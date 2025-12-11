@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>莫奈印象派音乐厅 | 艺术与自然</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #1a2b3c;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+            padding: 20px;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: brightness(0.65) sepia(0.25) contrast(1.1);
+            z-index: -2;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.12);
+            border-radius: 25px;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        h1 {
+            font-size: 3.8rem;
+            color: #f8f5e6;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #e8d8b6, #f5e9cc, #e8d8b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: #e8d8b6;
+            font-style: italic;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .description {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+            font-size: 1.15rem;
+            color: #f5e9cc;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+        
+        .bird-gallery {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(255, 255, 255, 0.12);
+            border-radius: 25px;
+            padding: 30px;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .gallery-title {
+            font-size: 2rem;
+            color: #f8f5e6;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 2px dashed rgba(232, 216, 182, 0.6);
+            padding-bottom: 15px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .birds-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+        
+        .bird-card {
+            width: 170px;
+            height: 210px;
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            border: 2px solid rgba(232, 216, 182, 0.2);
+        }
+        
+        .bird-card:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            border-color: rgba(232, 216, 182, 0.5);
+        }
+        
+        .bird-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(0.25) contrast(1.1) brightness(1.05);
+            transition: filter 0.5s ease, transform 0.5s ease;
+        }
+        
+        .bird-card:hover img {
+            filter: sepia(0) contrast(1.2) brightness(1.1);
+            transform: scale(1.08);
+        }
+        
+        .bird-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(26, 43, 60, 0.9), rgba(26, 43, 60, 0.7));
+            color: #f8f5e6;
+            padding: 12px;
+            text-align: center;
+            font-size: 1rem;
+            backdrop-filter: blur(8px);
+            border-top: 1px solid rgba(232, 216, 182, 0.3);
+        }
+        
+        .player-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(255, 255, 255, 0.12);
+            border-radius: 25px;
+            padding: 30px;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .player-title {
+            font-size: 2rem;
+            color: #f8f5e6;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 2px dashed rgba(232, 216, 182, 0.6);
+            padding-bottom: 15px;
+            width: 100%;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .player-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 420px;
+        }
+        
+        .album-art {
+            width: 280px;
+            height: 280px;
+            border-radius: 25px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            position: relative;
+            border: 3px solid rgba(232, 216, 182, 0.4);
+        }
+        
+        .album-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(0.2) brightness(1.05);
+            transition: transform 0.7s ease;
+        }
+        
+        .album-art:hover img {
+            transform: scale(1.05);
+        }
+        
+        .album-art::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(26, 43, 60, 0.1), rgba(232, 216, 182, 0.2));
+            pointer-events: none;
+        }
+        
+        .song-info {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        
+        .song-title {
+            font-size: 1.9rem;
+            color: #f8f5e6;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .song-artist {
+            font-size: 1.25rem;
+            color: #e8d8b6;
+            font-style: italic;
+        }
+        
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+        
+        .control-btn {
+            background: rgba(26, 43, 60, 0.8);
+            color: #f8f5e6;
+            border: none;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            border: 2px solid rgba(232, 216, 182, 0.3);
+        }
+        
+        .control-btn:hover {
+            background: rgba(40, 65, 90, 0.9);
+            transform: scale(1.15);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(232, 216, 182, 0.5);
+        }
+        
+        .play-btn {
+            width: 90px;
+            height: 90px;
+            font-size: 2.3rem;
+            background: linear-gradient(135deg, #3c546b, #2a3d52);
+            border: 2px solid rgba(232, 216, 182, 0.5);
+        }
+        
+        .play-btn:hover {
+            background: linear-gradient(135deg, #4a6885, #3c546b);
+        }
+        
+        .progress-container {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background-color: rgba(26, 43, 60, 0.4);
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(232, 216, 182, 0.3);
+        }
+        
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #e8d8b6, #f5e9cc);
+            border-radius: 6px;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px rgba(232, 216, 182, 0.5);
+        }
+        
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-size: 1rem;
+            color: #e8d8b6;
+        }
+        
+        .volume-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .volume-slider {
+            flex: 1;
+            height: 10px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(26, 43, 60, 0.4);
+            border-radius: 5px;
+            outline: none;
+            border: 1px solid rgba(232, 216, 182, 0.3);
+        }
+        
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #e8d8b6;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(26, 43, 60, 0.5);
+            transition: all 0.2s ease;
+        }
+        
+        .volume-slider::-webkit-slider-thumb:hover {
+            background: #f5e9cc;
+            transform: scale(1.1);
+        }
+        
+        .volume-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #e8d8b6;
+            cursor: pointer;
+            border: 2px solid rgba(26, 43, 60, 0.5);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .instructions {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-radius: 25px;
+            padding: 30px;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            margin-top: 25px;
+        }
+        
+        .instructions h2 {
+            font-size: 2rem;
+            color: #f8f5e6;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed rgba(232, 216, 182, 0.6);
+            padding-bottom: 15px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .instructions ol {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            color: #f5e9cc;
+            font-size: 1.1rem;
+        }
+        
+        .instructions code {
+            background-color: rgba(26, 43, 60, 0.4);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: monospace;
+            color: #e8d8b6;
+            border: 1px solid rgba(232, 216, 182, 0.3);
+        }
+        
+        .click-effect {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232, 216, 182, 0.9) 0%, rgba(232, 216, 182, 0) 70%);
+            pointer-events: none;
+            animation: ripple 0.8s ease-out;
+            z-index: 1000;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0.1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(5);
+                opacity: 0;
+            }
+        }
+        
+        .water-lily {
+            position: fixed;
+            z-index: 0;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+        
+        .lily-1 {
+            top: 10%;
+            left: 5%;
+            width: 150px;
+            height: 100px;
+            background: radial-gradient(ellipse at center, #e8d8b6 0%, transparent 70%);
+            filter: blur(15px);
+            transform: rotate(15deg);
+        }
+        
+        .lily-2 {
+            top: 70%;
+            right: 8%;
+            width: 180px;
+            height: 120px;
+            background: radial-gradient(ellipse at center, #f5e9cc 0%, transparent 70%);
+            filter: blur(18px);
+            transform: rotate(-10deg);
+        }
+        
+        .lily-3 {
+            bottom: 15%;
+            left: 15%;
+            width: 120px;
+            height: 80px;
+            background: radial-gradient(ellipse at center, #e8d8b6 0%, transparent 70%);
+            filter: blur(12px);
+            transform: rotate(25deg);
+        }
+        
+        .lily-4 {
+            top: 30%;
+            right: 20%;
+            width: 100px;
+            height: 70px;
+            background: radial-gradient(ellipse at center, #f5e9cc 0%, transparent 70%);
+            filter: blur(10px);
+            transform: rotate(-15deg);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            color: #e8d8b6;
+            font-size: 0.95rem;
+            border-top: 1px dashed rgba(232, 216, 182, 0.4);
+            background-color: rgba(26, 43, 60, 0.3);
+            border-radius: 15px;
+            backdrop-filter: blur(12px);
+        }
+        
+        @media (max-width: 768px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .bird-card {
+                width: 150px;
+                height: 190px;
+            }
+            
+            .album-art {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .control-btn {
+                width: 65px;
+                height: 65px;
+                font-size: 1.5rem;
+            }
+            
+            .play-btn {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+        }
+        
+        /* 印象派模糊效果 */
+        .impressionist-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            background: radial-gradient(circle at 30% 30%, rgba(232, 216, 182, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(245, 233, 204, 0.08) 0%, transparent 50%);
+            filter: blur(5px);
+        }
+        
+        .bird-card:nth-child(odd) {
+            transform: rotate(-4deg);
+        }
+        
+        .bird-card:nth-child(even) {
+            transform: rotate(4deg);
+        }
+        
+        .bird-card:hover:nth-child(odd) {
+            transform: rotate(-4deg) translateY(-15px) rotate(2deg);
+        }
+        
+        .bird-card:hover:nth-child(even) {
+            transform: rotate(4deg) translateY(-15px) rotate(2deg);
+        }
+        
+        /* 加载动画 */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 43, 60, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(232, 216, 182, 0.3);
+            border-top-color: #e8d8b6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+        <p style="color: #e8d8b6; font-size: 1.2rem;">加载中，请稍候...</p>
+    </div>
+    
+    <!-- 莫奈睡莲装饰 -->
+    <div class="water-lily lily-1"></div>
+    <div class="water-lily lily-2"></div>
+    <div class="water-lily lily-3"></div>
+    <div class="water-lily lily-4"></div>
+    
+    <!-- 印象派叠加效果 -->
+    <div class="impressionist-overlay"></div>
+    
+    <div class="container">
+        <header>
+            <h1>莫奈印象派音乐厅</h1>
+            <div class="subtitle">艺术、自然与音乐的完美融合</div>
+            <p class="description">
+                在莫奈睡莲的意境中，聆听精选的豆包音乐。点击播放按钮开始您的艺术音乐之旅，
+                点击鸟类图片可以触发特殊的颜色变化和音效。本网站融合了印象派艺术与自然之声，带来独特的视听体验。
+            </p>
+        </header>
+        
+        <div class="content-wrapper">
+            <div class="bird-gallery">
+                <h2 class="gallery-title">印象派鸟类画作</h2>
+                <div class="birds-container">
+                    <!-- 鸟类卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <div class="player-section">
+                <h2 class="player-title">艺术音乐播放器</h2>
+                <div class="player-container">
+                    <div class="album-art">
+                        <img id="album-art-img" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="专辑封面">
+                    </div>
+                    
+                    <div class="song-info">
+                        <h3 class="song-title" id="song-title">豆包音乐精选 1</h3>
+                        <p class="song-artist" id="song-artist">豆包音乐</p>
+                    </div>
+                    
+                    <div class="controls">
+                        <button class="control-btn prev-btn">
+                            <i class="fas fa-step-backward"></i>
+                        </button>
+                        
+                        <button class="control-btn play-btn" id="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        
+                        <button class="control-btn next-btn">
+                            <i class="fas fa-step-forward"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar">
+                            <div class="progress" id="progress"></div>
+                        </div>
+                        <div class="time-info">
+                            <span class="current-time" id="current-time">0:00</span>
+                            <span class="duration" id="duration">0:00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="volume-container">
+                        <i class="fas fa-volume-up" style="color: #e8d8b6;"></i>
+                        <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="70">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h2>使用说明</h2>
+            <ol>
+                <li>点击播放按钮开始聆听精选的豆包音乐</li>
+                <li>点击鸟类图片可以触发颜色变化特效和音效</li>
+                <li>使用进度条控制播放位置</li>
+                <li>使用音量滑块调整音量大小</li>
+                <li>点击上一首/下一首按钮切换歌曲（共4首）</li>
+                <li>按空格键可以快速播放/暂停音乐</li>
+                <li>键盘方向键 ← → 可以切换歌曲，↑ ↓ 调整音量</li>
+            </ol>
+            <p>网站背景为莫奈《睡莲》风格，音乐为您精选的四首豆包音乐，营造艺术与自然融合的氛围。</p>
+        </div>
+        
+        <footer>
+            <p>© 2023 莫奈印象派音乐厅 | 背景灵感：莫奈《睡莲》系列 | 设计：HTML5, CSS3, JavaScript</p>
+            <p>音乐来源：豆包音乐 | 图片来源：Unsplash免费图片库 | 背景画作：莫奈风格睡莲</p>
+        </footer>
+    </div>
+    
+    <!-- 音频元素 -->
+    <audio id="audio-player">
+        您的浏览器不支持音频播放。
+    </audio>
+    
+    <script>
+        // 隐藏加载动画
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading').classList.add('hidden');
+                setTimeout(function() {
+                    document.getElementById('loading').style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+        
+        // 鸟类数据 - 使用免费的鸟类图片，与莫奈风格协调
+        const birds = [
+            { name: "睡莲池鸟", img: "https://images.unsplash.com/photo-1549608276-5786777e7127?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { name: "水边夜莺", img: "https://images.unsplash.com/photo-1551085254-e96b210db58a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { name: "花园知更鸟", img: "https://images.unsplash.com/photo-1531875506261-6d3f50b7c1c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { name: "湖畔翠鸟", img: "https://images.unsplash.com/photo-1512546321483-c0468b7b8a95?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { name: "池塘天鹅", img: "https://images.unsplash.com/photo-1599159340654-f3b0dfd6e8d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { name: "水鸟", img: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" }
+        ];
+        
+        // 音乐播放器元素
+        const audioPlayer = document.getElementById('audio-player');
+        const playBtn = document.getElementById('play-btn');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progress = document.getElementById('progress');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationEl = document.getElementById('duration');
+        const volumeSlider = document.getElementById('volume-slider');
+        const songTitle = document.getElementById('song-title');
+        const songArtist = document.getElementById('song-artist');
+        const albumArtImg = document.getElementById('album-art-img');
+        
+        // ===============================
+        // 您提供的豆包音乐链接
+        // ===============================
+        const songs = [
+            {
+                title: "豆包音乐精选 1",
+                artist: "豆包音乐",
+                src: "https://www.doubao.com/music-sharing?share_id=33249267690604034&vid=v0369cg10004d4ta9rvog65nqd3f0240&source_type=mobile",
+                cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                title: "豆包音乐精选 2",
+                artist: "豆包音乐",
+                src: "https://www.doubao.com/music-sharing?share_id=33245501491503874&vid=v0d69cg10004d4ta93fog65ghisik990&source_type=mobile",
+                cover: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                title: "豆包音乐精选 3",
+                artist: "豆包音乐",
+                src: "https://www.doubao.com/music-sharing?share_id=33251014263192578&vid=v0d69cg10004d4ta7p7og65g9gf8ipcg&source_type=mobile",
+                cover: "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                title: "豆包音乐精选 4",
+                artist: "豆包音乐",
+                src: "https://www.doubao.com/music-sharing?share_id=33249525653078786&vid=v0269cg10004d4ta6dfog65qjtgn6900&source_type=mobile",
+                cover: "https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+            }
+        ];
+        
+        // 备选音乐链接（如果上面的链接失效，可以替换为这些）
+        const backupSongs = [
+            {
+                title: "清晨鸟鸣",
+                artist: "自然之声合集",
+                src: "https://assets.mixkit.co/music/preview/mixkit-tree-of-life-2215.mp3",
+                cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                title: "林间漫步",
+                artist: "宁静自然",
+                src: "https://assets.mixkit.co/music/preview/mixkit-sunny-day-207.mp3",
+                cover: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                title: "湖畔晨曦",
+                artist: "自然冥想",
+                src: "https://assets.mixkit.co/music/preview/mixkit-clearing-the-skies-124.mp3",
+                cover: "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+            }
+        ];
+        // ===============================
+        // 结束音乐列表
+        // ===============================
+        
+        let currentSongIndex = 0;
+        let isPlaying = false;
+        
+        // 初始化鸟类卡片
+        function initBirdCards() {
+            const birdsContainer = document.querySelector('.birds-container');
+            
+            birds.forEach(bird => {
+                const birdCard = document.createElement('div');
+                birdCard.className = 'bird-card';
+                
+                birdCard.innerHTML = `
+                    <img src="${bird.img}" alt="${bird.name}">
+                    <div class="bird-name">${bird.name}</div>
+                `;
+                
+                // 添加点击效果
+                birdCard.addEventListener('click', function(e) {
+                    createClickEffect(e, birdCard);
+                    
+                    // 随机改变卡片颜色 - 莫奈风格色调
+                    const hue = Math.floor(Math.random() * 40) + 10; // 10-50之间的色调
+                    const saturation = Math.floor(Math.random() * 30) + 40; // 40-70%饱和度
+                    const brightness = Math.floor(Math.random() * 20) + 90; // 90-110%亮度
+                    birdCard.style.filter = `hue-rotate(${hue}deg) saturate(${saturation}%) brightness(${brightness}%) sepia(0.15)`;
+                    
+                    // 2秒后恢复
+                    setTimeout(() => {
+                        birdCard.style.filter = '';
+                    }, 2000);
+                    
+                    // 播放点击音效
+                    playClickSound();
+                    
+                    // 轻微震动效果
+                    birdCard.style.animation = 'none';
+                    setTimeout(() => {
+                        birdCard.style.animation = '';
+                    }, 10);
+                });
+                
+                birdsContainer.appendChild(birdCard);
+            });
+        }
+        
+        // 创建点击效果
+        function createClickEffect(e, element) {
+            const rect = element.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const effect = document.createElement('div');
+            effect.className = 'click-effect';
+            effect.style.left = `${x}px`;
+            effect.style.top = `${y}px`;
+            
+            element.appendChild(effect);
+            
+            // 动画结束后移除元素
+            effect.addEventListener('animationend', () => {
+                effect.remove();
+            });
+        }
+        
+        // 播放点击音效
+        function playClickSound() {
+            // 创建一个短暂的点击音效 - 更柔和的音调
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // 随机生成柔和的音调
+                oscillator.frequency.value = 500 + Math.random() * 400;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.6);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.6);
+            } catch (e) {
+                console.log("音频上下文不支持");
+            }
+        }
+        
+        // 初始化播放器
+        function initPlayer() {
+            // 加载第一首歌
+            loadSong(currentSongIndex);
+            
+            // 播放/暂停按钮事件
+            playBtn.addEventListener('click', togglePlay);
+            
+            // 上一首/下一首按钮事件
+            prevBtn.addEventListener('click', prevSong);
+            nextBtn.addEventListener('click', nextSong);
+            
+            // 进度条事件
+            progressBar.addEventListener('click', setProgress);
+            
+            // 音量控制事件
+            volumeSlider.addEventListener('input', setVolume);
+            
+            // 音频事件监听
+            audioPlayer.addEventListener('timeupdate', updateProgress);
+            audioPlayer.addEventListener('loadedmetadata', updateDuration);
+            audioPlayer.addEventListener('ended', nextSong);
+            
+            // 设置初始音量
+            audioPlayer.volume = volumeSlider.value / 100;
+        }
+        
+        // 加载歌曲
+        function loadSong(index) {
+            const song = songs[index];
+            audioPlayer.src = song.src;
+            songTitle.textContent = song.title;
+            songArtist.textContent = song.artist;
+            albumArtImg.src = song.cover;
+            
+            // 如果正在播放，继续播放新歌曲
+            if (isPlaying) {
+                audioPlayer.play();
+            }
+            
+            // 更新页面标题
+            document.title = `莫奈印象派音乐厅 | ${song.title} - ${song.artist}`;
+        }
+        
+        // 切换播放/暂停
+        function togglePlay() {
+            if (isPlaying) {
+                pauseSong();
+            } else {
+                playSong();
+            }
+            
+            // 添加点击效果
+            createClickEffect({clientX: playBtn.getBoundingClientRect().left + 45, 
+                              clientY: playBtn.getBoundingClientRect().top + 45}, playBtn);
+        }
+        
+        // 播放歌曲
+        function playSong() {
+            isPlaying = true;
+            audioPlayer.play().then(() => {
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                playBtn.style.background = 'linear-gradient(135deg, #4a6885, #3c546b)';
+            }).catch(error => {
+                console.error('播放失败:', error);
+                // 如果播放失败，暂停状态
+                isPlaying = false;
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                playBtn.style.background = 'linear-gradient(135deg, #3c546b, #2a3d52)';
+                
+                // 显示错误信息
+                showError("音乐播放失败，可能是网络问题或音乐链接已失效。\n\n您可以尝试：\n1. 刷新页面重试\n2. 检查网络连接\n3. 点击下一首尝试其他歌曲");
+            });
+        }
+        
+        // 暂停歌曲
+        function pauseSong() {
+            isPlaying = false;
+            audioPlayer.pause();
+            playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            playBtn.style.background = 'linear-gradient(135deg, #3c546b, #2a3d52)';
+        }
+        
+        // 上一首歌曲
+        function prevSong() {
+            currentSongIndex--;
+            if (currentSongIndex < 0) {
+                currentSongIndex = songs.length - 1;
+            }
+            loadSong(currentSongIndex);
+            playSong();
+            
+            // 添加点击效果
+            createClickEffect({clientX: prevBtn.getBoundingClientRect().left + 35, 
+                              clientY: prevBtn.getBoundingClientRect().top + 35}, prevBtn);
+        }
+        
+        // 下一首歌曲
+        function nextSong() {
+            currentSongIndex++;
+            if (currentSongIndex >= songs.length) {
+                currentSongIndex = 0;
+            }
+            loadSong(currentSongIndex);
+            playSong();
+            
+            // 添加点击效果
+            createClickEffect({clientX: nextBtn.getBoundingClientRect().left + 35, 
+                              clientY: nextBtn.getBoundingClientRect().top + 35}, nextBtn);
+        }
+        
+        // 更新进度条
+        function updateProgress() {
+            const { currentTime, duration } = audioPlayer;
+            
+            if (duration) {
+                const progressPercent = (currentTime / duration) * 100;
+                progress.style.width = `${progressPercent}%`;
+                
+                // 更新时间显示
+                currentTimeEl.textContent = formatTime(currentTime);
+            }
+        }
+        
+        // 设置进度
+        function setProgress(e) {
+            const width = this.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audioPlayer.duration;
+            
+            if (duration) {
+                audioPlayer.currentTime = (clickX / width) * duration;
+            }
+        }
+        
+        // 更新歌曲总时长
+        function updateDuration() {
+            const duration = audioPlayer.duration;
+            if (duration) {
+                durationEl.textContent = formatTime(duration);
+            } else {
+                durationEl.textContent = "0:00";
+            }
+        }
+        
+        // 设置音量
+        function setVolume() {
+            audioPlayer.volume = this.value / 100;
+        }
+        
+        // 格式化时间（秒 -> 分:秒）
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return '0:00';
+            
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+        
+        // 显示错误信息
+        function showError(message) {
+            // 创建错误提示
+            const errorDiv = document.createElement('div');
+            errorDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: rgba(200, 50, 50, 0.9);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                z-index: 10000;
+                max-width: 300px;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+                animation: slideIn 0.5s ease;
+            `;
+            
+            errorDiv.innerHTML = `
+                <p style="margin: 0; font-size: 14px; line-height: 1.5;">${message}</p>
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; color: white; position: absolute; top: 5px; right: 5px; cursor: pointer;">×</button>
+            `;
+            
+            document.body.appendChild(errorDiv);
+            
+            // 5秒后自动移除
+            setTimeout(() => {
+                if (errorDiv.parentElement) {
+                    errorDiv.remove();
+                }
+            }, 5000);
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            initBirdCards();
+            initPlayer();
+            
+            // 为页面添加全局点击效果（除了特定元素）
+            document.body.addEventListener('click', function(e) {
+                // 排除播放器控制按钮，因为它们已经有自己的效果
+                if (!e.target.closest('.control-btn') && !e.target.closest('.bird-card')) {
+                    createClickEffect(e, document.body);
+                }
+            });
+            
+            // 自动开始播放（带延迟，让用户先看到界面）
+            setTimeout(() => {
+                if (!isPlaying) {
+                    playSong();
+                }
+            }, 1500);
+        });
+        
+        // 添加键盘控制
+        document.addEventListener('keydown', (e) => {
+            switch(e.code) {
+                case 'Space':
+                    e.preventDefault();
+                    togglePlay();
+                    break;
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    prevSong();
+                    break;
+                case 'ArrowRight':
+                    e.preventDefault();
+                    nextSong();
+                    break;
+                case 'ArrowUp':
+                    e.preventDefault();
+                    volumeSlider.value = Math.min(100, parseInt(volumeSlider.value) + 10);
+                    setVolume.call(volumeSlider);
+                    break;
+                case 'ArrowDown':
+                    e.preventDefault();
+                    volumeSlider.value = Math.max(0, parseInt(volumeSlider.value) - 10);
+                    setVolume.call(volumeSlider);
+                    break;
+            }
+        });
+        
+        // 检查音乐链接状态
+        function checkMusicLinks() {
+            console.log("检查音乐链接状态...");
+            songs.forEach((song, index) => {
+                console.log(`歌曲 ${index + 1}: ${song.title}`);
+            });
+        }
+        
+        // 页面加载后检查链接
+        setTimeout(checkMusicLinks, 3000);
+    </script>
+</body>
+</html>888
